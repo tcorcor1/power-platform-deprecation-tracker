@@ -24,6 +24,14 @@ What this change means for you
 
 The feature continues to work until it's removed. After removal, the Power Pages Copilot chat experience for generating and explaining site code is no longer available. To get AI coding assistance while you customize your site's HTML, JavaScript, CSS, and Liquid code, use the Power Pages plugin for GitHub Copilot CLI.
 
+Use @powerpages within GitHub Copilot chat for Visual Studio Code
+
+Use @powerpages within GitHub Copilot chat for Visual Studio Code is deprecated and will be removed in a future release.  This preview feature provides Power Pages specific code generation and explanation through GitHub Copilot chat in the Power Platform Tools extension for Visual Studio Code.
+
+What this change means for you
+
+The feature continues to work until it's removed. After removal, you can no longer use the @powerpages within GitHub Copilot chat for Visual Studio Code.
+
 Copresence in Visual Studio Code for the Web
 
 Copresence in Visual Studio Code for the Web is deprecated and will be removed in a future release. When you edit code in Visual Studio Code for the Web, this feature shows who else is active on the same site and which files they're editing.
