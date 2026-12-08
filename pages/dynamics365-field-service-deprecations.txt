@@ -6,6 +6,34 @@ Important
 
 "Deprecated" means Microsoft plans to remove the feature or capability in a major future release. The feature or capability continues to work and is fully supported until it's officially removed. This deprecation notification spans at least six months. After removal, the feature or capability no longer works. Microsoft is notifying you now so that you have sufficient time to plan and update your code before the feature or capability is removed.
 
+Summary of end dates
+
+The following table lists each change in this article by ending date. Select a feature to go to its section.
+
+[ Feature or capability ][ Not available or supported after ][ Use instead ]
+
+[ Field Service integration with finance and operations applications ][ February 28, 2027 ][ Field Service and Project Operations integration ]
+
+[ Copilot in Field Service side pane ][ January 1, 2027 ][ Microsoft Copilot in Field Service ]
+
+[ Field Service App Skills (Copilot in Power Apps â Field Service) ][ January 1, 2027 ][ Service Agent (preview) ]
+
+[ Guides and Remote Assist applications ][ December 31, 2026 ][ See the end-of-support announcement. ]
+
+[ Field Service integrations with Outlook, Teams, Viva Connections, and Planner ][ October 30, 2025 ][ Integrate bookings with Outlook calendars ]
+
+[ Field Service reports ][ May 25, 2025 ][ Microsoft Fabric ]
+
+[ Field Service Plugin for Microsoft Copilot (Teams app) ][ January 15, 2025 ][ Microsoft Copilot in Field Service ]
+
+[ Field Service Predictive work duration report, Incident type AI suggestions, and IoT alert suggestions ][ November 2024 ][ None ]
+
+[ Field Service (on-premises) ][ June 30, 2022 ][ None ]
+
+[ Field Service Mobile (Xamarin) and related solutions ][ June 30, 2022 ][ Field Service mobile app ]
+
+
+
 Dynamics 365 Field Service side chat and App Skills - November 23, 2026
 
 Dynamics 365 Field Service side chat and Field Service App Skills (Copilot in Power Apps â Field Service) in the side pane retire on January 1, 2027.
@@ -24,7 +52,7 @@ Dynamics 365 Field Service integrations with Microsoft Outlook, Teams, Viva Conn
 
 The following Dynamics 365 Field Service integrations are deprecated after October 30, 2025:
 
-  Microsoft Outlook Add-in  Microsoft Teams app  Microsoft Viva Connections  Microsoft PlannerThese integrations aren't supported after October 30, 2025. Instead, look to a simpler, more integrated Field Service experience inside Microsoft 365. Learn more in Field Service release plans.
+  Microsoft Outlook Add-in  Microsoft Teams app  Microsoft Viva Connections  Microsoft PlannerThese integrations aren't supported after October 30, 2025. You can integrate bookings with Outlook calendars.
 
 Dynamics 365 Field Service reports - May 25, 2025
 
@@ -34,7 +62,7 @@ The following Dynamics 365 Field Service reports are deprecated after May 25, 20
 
 Dynamics 365 Field Service Plugin for Microsoft Copilot (Teams app) - January 15, 2025
 
-The Dynamics 365 Field Service Plugin for Microsoft Copilot is no longer available after January 15 for users of the Field Service app in Microsoft Teams. You can use Copilot in Field Service through the side pane chat, which doesn't require extra licenses, to chat about work order information.
+The Dynamics 365 Field Service Plugin for Microsoft Copilot is no longer available after January 15 for users of the Field Service app in Microsoft Teams. You can use Microsoft Copilot in Field Service.
 
 Dynamics 365 Field Service reports and features - September 3, 2024
 
