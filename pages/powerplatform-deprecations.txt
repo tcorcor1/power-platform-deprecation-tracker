@@ -56,7 +56,7 @@ Makers can also create a flow manually or start from a template.
 
 Deprecation of cross-environment comment import and export
 
-After December 31, 2026, the dedicated action for importing and exporting comments between environments in Power Platform component designers, including the model-driven app designer, won't be available.
+After January 11, 2027, the dedicated action for importing and exporting comments between environments in Power Platform component designers, including the model-driven app designer, won't be available.
 
 Impact
 
