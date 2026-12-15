@@ -152,7 +152,7 @@ Learn more: Collaborate with others in model-driven apps
 
 Deprecation of Microsoft Dataverse for Teams environments
 
-Microsoft Dataverse for Teams environments are deprecated. The deprecation happens in three phases. You can't create new Dataverse for Teams environments starting November 15, 2026. Existing Dataverse for Teams environments that aren't upgraded to Dataverse are suspended on September 15, 2027 and decommissioned on October 30, 2027.
+Microsoft Dataverse for Teams environments are deprecated. The deprecation process happens in three phases. You can't create new Dataverse for Teams environments starting November 15, 2026. Existing Dataverse for Teams environments that aren't upgraded to Dataverse are marked as suspended starting September 15, 2027. Suspension is a warning state only: the environment and its apps, flows, agents, and data keep working. The environments are deleted starting October 30, 2027, and are permanently deleted 28 days after deletion if a tenant admin doesn't recover them. Each phase follows a regional rollout schedule over a few weeks. For details, see the Timeline.
 
 Why is this change needed?
 
@@ -160,32 +160,68 @@ Dataverse for Teams provides a subset of Microsoft Dataverse capabilities. For e
 
 Timeline
 
+
+
 [ Phase ][ Date ][ What happens ]
 
 [ Creation ends ][ November 15, 2026 ][ You can't create new Dataverse for Teams environments from Microsoft Teams, including when you create your first app or agent in a team or install an app from the Teams app catalog. ]
 
-[ Environments suspended ][ September 15, 2027 ][ Dataverse for Teams environments that aren't upgraded to Dataverse are suspended. Their apps, flows, agents, and data are no longer available. ]
+[ Environments suspended ][ September 15, 2027 ][ Starting on this date, Dataverse for Teams environments that aren't upgraded to Dataverse are marked as Suspended in the Power Platform admin center. Suspension is a warning state. The environment keeps working, and users can still run, edit, and delete its apps, flows, agents, and data. ]
 
-[ Environments decommissioned ][ October 30, 2027 ][ Dataverse for Teams environments that aren't upgraded to Dataverse are decommissioned. Their apps, flows, agents, and data are no longer available. ]
+[ Deletion starts ][ October 30, 2027 ][ Deletion happens in two stages:Deleted (recoverable): Starting on this date, suspended Dataverse for Teams environments are soft deleted. Their apps, flows, agents, and data aren't available. A tenant admin can recover a deleted environment for 28 days.Permanently deleted: 28 days after an environment is deleted, if it isn't recovered, it's permanently deleted. Its apps, flows, agents, and data can't be recovered. ]
 
 
+
+Note
+
+The dates in this table are the dates when each phase starts. Each phase follows a regional rollout schedule and rolls out over a few weeks, so not all regions see the changes on the same date.
+
+What happens in each phase
+
+Suspended
+
+  The environment shows the status   Suspended   in the Power Platform admin center.  Nothing else changes. Apps, flows, agents, and data remain available in Microsoft Teams, and users can keep running, editing, and deleting them.  Admins can still upgrade the environment to Dataverse. No recovery step is needed.Deleted (recoverable)
+
+  The environment is soft deleted. Its apps, flows, agents, and data aren't available in Microsoft Teams, and users can't run or edit them.  For 28 days, a tenant admin can   recover the environment   in the Power Platform admin center and then   upgrade it to Dataverse  . A recovered environment that isn't upgraded is still in scope for this deprecation. Recovery turns off solution-aware cloud flows, so turn them back on after you recover the environment.Permanently deleted
+
+  If a tenant admin doesn't recover the environment within 28 days of its deletion, the environment and its apps, flows, agents, and data are permanently deleted and can't be recovered.In every phase, the team and its other assets, such as channels, chats, SharePoint sites, and files, aren't affected.
+
+How you're notified
+
+  Message center  : Tenants with Dataverse for Teams environments received an announcement about this deprecation in the Microsoft 365 message center:
+
+[ Cloud ][ Message center post ]
+
+[ Commercial (worldwide) ][ MC1515294 ]
+
+[ GCC and GCC High ][ MC1521586 ]
+
+[ DoD ][ MC1521628 ]
+
+
+
+  Power Platform admin center  : Starting with the suspension phase, affected environments show the status   Suspended  .
+
+  Email  : Tenant admins and the environment's System Administrators receive two emails for each environment: one seven days before the environment is deleted, and one when the environment is deleted. No email is sent before permanent deletion. The 28-day recovery period starts when the environment is deleted.
 
 Impact
 
 After November 15, 2026:
 
-  Users can't create a Dataverse for Teams environment by creating an app, flow, or agent in a team, or by installing a Dataverse for Teams app from the Teams app catalog.  Existing Dataverse for Teams environments continue to work until September 15, 2027.Starting October 30, 2027:
+  Users can't create a Dataverse for Teams environment by creating an app, flow, or agent in a team, or by installing a Dataverse for Teams app from the Teams app catalog.  Existing Dataverse for Teams environments keep working while they're suspended, and become unavailable when they're deleted.Starting September 15, 2027:
 
-  Dataverse for Teams environments that aren't upgraded to Dataverse are decommissioned. Their apps, flows, agents, and data are no longer available.What isn't affected
+  Dataverse for Teams environments that aren't upgraded to Dataverse are marked as suspended. They keep working.Starting October 30, 2027:
 
-  Dataverse for Teams environments that are upgraded to Dataverse before October 30, 2027.  Other Microsoft Teams assets, such as teams, channels, chats, SharePoint sites, and files. Decommissioning a Dataverse for Teams environment applies only to the Dataverse for Teams environment and its resources.  Apps, flows, and agents built in Dataverse environments and added to Microsoft Teams.Action required
+  The process deletes suspended Dataverse for Teams environments. Their apps, flows, agents, and data aren't available. A tenant admin can recover each environment within 28 days of its deletion. Environments that aren't recovered in that period are permanently deleted. After recovery, upgrade the environment to Dataverse to keep it.What isn't affected
+
+  Dataverse for Teams environments that are upgraded to Dataverse.  Other Microsoft Teams assets, such as teams, channels, chats, SharePoint sites, and files. Deleting a Dataverse for Teams environment applies only to the Dataverse for Teams environment and its resources.  Apps, flows, and agents built in Dataverse environments and added to Microsoft Teams.Action required
 
 For admins:
 
  Identify your Dataverse for Teams environments. In the  Power Platform admin center , go to  Manage  &gt;  Environments  and filter the list where  Type  is  Microsoft Teams . Use the  Last activity  column to find environments that are still in use. For each environment that you still need, plan the upgrade:
-   Ensure your tenant has at least as much available Dataverse capacity as the size of the environment. After the upgrade, the environment's consumption counts toward your tenant's Dataverse capacity.   Ensure users have the Power Platform licenses they need. After the upgrade, apps, flows, and agents in the environment require Power Apps, Power Automate, or Copilot Studio licenses. Upgrade the Dataverse for Teams environment to Dataverse  before October 30, 2027. For agents, see  Upgrade a Dataverse for Teams environment for Copilot Studio . Let the environment's team owners know about the change. After the upgrade, makers find and edit their apps and flows in  Power Apps  and  Power Automate . Environments that you don't need don't require any action. They're decommissioned on October 30, 2027.For makers:
+   Ensure your tenant has at least as much available Dataverse capacity as the size of the environment. After the upgrade, the environment's consumption counts toward your tenant's Dataverse capacity.   Ensure users have the Power Platform licenses they need. After the upgrade, apps, flows, and agents in the environment require Power Apps, Power Automate, or Copilot Studio licenses. Upgrade the Dataverse for Teams environment to Dataverse . Upgrade before September 15, 2027. You must upgrade before the environment is deleted, or recover it within 28 days of deletion and then upgrade it. For agents, see  Upgrade a Dataverse for Teams environment for Copilot Studio . Let the environment's team owners know about the change. After the upgrade, makers find and edit their apps and flows in  Power Apps  and  Power Automate . You don't need to take any action for environments you don't need. The rollout that starts October 30, 2027 deletes these environments. If you don't recover them, the rollout permanently deletes them 28 days later.For makers:
 
-  Ask your admin to upgrade any Dataverse for Teams environment that you still use.  Build new apps, flows, and agents in a Dataverse environment, and then add them to Microsoft Teams. Learn more in   Embed an app in Teams  .Frequently asked questions
+  Ask your admin to upgrade any Dataverse for Teams environment that you still use. Do this before your environment is deleted. Deletion starts October 30, 2027.  If your environment was already deleted, ask a tenant admin to recover it within 28 days of its deletion and then upgrade it.  Build new apps, flows, and agents in a Dataverse environment, and then add them to Microsoft Teams. Learn more in   Embed an app in Teams  .Frequently asked questions
 
 What's the recommended migration path for Dataverse for Teams environments?
 
@@ -211,13 +247,13 @@ No. Starting November 15, 2026, new Dataverse for Teams environments can't be cr
 
 What happens if I don't upgrade my Dataverse for Teams environment?
 
-The environment is decommissioned on October 30, 2027, and its apps, flows, agents, and data are no longer available. The team and its other assets, such as channels, chats, SharePoint sites, and files, aren't affected.
+The environment is marked as suspended starting September 15, 2027, but it keeps working. Starting October 30, 2027, it's deleted, and its apps, flows, agents, and data aren't available. A tenant admin can recover it within 28 days of its deletion and then upgrade it. If it isn't recovered in that period, it's permanently deleted. The team and its other assets, such as channels, chats, SharePoint sites, and files, aren't affected.
 
 Learn more
 
   About the Microsoft Dataverse for Teams environment  How are Dataverse for Teams and Dataverse different?  Automatic deletion of Power Platform environmentsDeprecation of unmanaged developer environments and the Power Apps Developer Plan
 
-Unmanaged developer environments are deprecated. This deprecation includes the developer environments that Power Platform creates when you sign up for the free Power Apps Developer Plan. The deprecation happens in three phases. You can't create new unmanaged developer environments starting November 15, 2026. Existing unmanaged developer environments are suspended starting December 15, 2026 and deleted starting January 15, 2027. For details, see the Timeline.
+Unmanaged developer environments are deprecated. This deprecation includes the developer environments that Power Platform creates when you sign up for the free Power Apps Developer Plan. The deprecation happens in three phases. You can't create new unmanaged developer environments starting November 15, 2026. Existing unmanaged developer environments are marked as suspended starting December 15, 2026. Suspension is a warning state only: the environment and its apps, flows, agents, and data keep working. The environments are deleted starting January 15, 2027, and are permanently deleted 28 days after deletion if a tenant admin doesn't recover them. Each phase follows a regional rollout schedule over a few weeks. For details, see the Timeline.
 
 Developer environments that are managed environments aren't affected. This exception includes the personal developer environments that environment routing creates, which are managed by default.
 
@@ -237,32 +273,74 @@ This table describes the deprecation phases:
 
 [ Creation ends ][ November 15, 2026 ][ Signing up for the Power Apps Developer Plan no longer creates a developer environment. Users can't create new unmanaged developer environments from Power Apps, the Power Platform admin center, PowerShell, or the Power Platform CLI. ]
 
-[ Suspension starts ][ December 15, 2026 ][ Starting on this date, existing unmanaged developer environments are suspended. Their apps, flows, agents, Power Pages developer sites, and data aren't available. ]
+[ Suspension starts ][ December 15, 2026 ][ Starting on this date, existing unmanaged developer environments are marked as Suspended in the Power Platform admin center. Suspension is a warning state. The environment keeps working, and users can still run, edit, and delete its apps, flows, agents, Power Pages developer sites, and data. ]
 
-[ Deletion starts ][ January 15, 2027 ][ Starting on this date, suspended unmanaged developer environments are deleted. ]
+[ Deletion starts ][ January 15, 2027 ][ Deletion happens in two stages:Deleted (recoverable): Starting on this date, suspended unmanaged developer environments are soft deleted. Their apps, flows, agents, Power Pages developer sites, and data aren't available. A tenant admin can recover a deleted environment for 28 days.Permanently deleted: 28 days after an environment is deleted, if it isn't recovered, it's permanently deleted. Its apps, flows, agents, Power Pages developer sites, and data can't be recovered. ]
 
 
+
+Note
+
+The dates in this table are the dates when each phase starts. Each phase follows a regional rollout schedule and rolls out over a few weeks, so not all regions see the changes on the same date.
+
+What happens in each phase
+
+Suspended
+
+  The environment shows the status   Suspended   in the Power Platform admin center.  Nothing else changes. Apps, flows, agents, Power Pages developer sites, and data remain available, and users can keep running, editing, and deleting them.  Admins can still convert the environment to a managed environment or move its solutions. No recovery step is needed.Deleted (recoverable)
+
+  The environment is soft deleted. Its apps, flows, agents, Power Pages developer sites, and data aren't available, and users can't run or edit them.  For 28 days, a tenant admin, such as a Power Platform admin, can   recover the environment   in the Power Platform admin center. After recovering it,   enable Managed Environments   on the environment to keep it. A recovered environment that isn't converted is still in scope for this deprecation.  Recovery turns off solution-aware cloud flows. After you recover the environment, turn the flows back on and test its connections. Learn more in   Next steps after recovering an environment  .Permanently deleted
+
+  If a tenant admin doesn't recover the environment within 28 days of its deletion, the environment and all of its resources are permanently deleted and can't be recovered.How you're notified
+
+  Message center  : Tenants with unmanaged developer environments received an announcement about this deprecation in the Microsoft 365 message center:
+
+[ Cloud ][ Message center post ]
+
+[ Commercial (worldwide) ][ MC1515303 ]
+
+[ GCC and GCC High ][ MC1521590 ]
+
+[ DoD ][ MC1521631 ]
+
+
+
+  Power Platform admin center  : Starting with the suspension phase, affected environments show the status   Suspended  .
+
+  Email  : Tenant admins and the environment's System Administrators receive two emails for each environment: one seven days before the environment is deleted, and one when the environment is deleted. No email is sent before permanent deletion. The 28-day recovery period starts when the environment is deleted.
 
 Impact
 
 This change affects users who rely on the Power Apps Developer Plan to provision a developer environment and users who have an unmanaged developer environment. Starting November 15, 2026, users can create only managed developer environments, with a limit of one per user. Existing managed developer environments aren't changed.
 
-Existing unmanaged developer environments keep working until December 15, 2026. If you don't convert an environment to a managed environment or move its solutions before then, its makers and users lose access to its apps, flows, agents, Power Pages developer sites, and data.
+Existing unmanaged developer environments keep working after they're suspended, until they're deleted starting January 15, 2027. If you don't convert an environment to a managed environment or move its solutions before it's deleted, its makers and users lose access to its apps, flows, agents, Power Pages developer sites, and data. A tenant admin can recover a deleted environment within 28 days of its deletion. Environments that aren't recovered in that period are permanently deleted. After recovery, convert the environment to a managed environment to keep it.
 
 What isn't affected
 
-  Developer environments that are managed environments, including developer environments created by environment routing.  Production, sandbox, trial, and default environments.  Solutions that you export from an unmanaged developer environment before it's suspended.Action required
+  Developer environments that are managed environments, including developer environments created by environment routing.  Production, sandbox, trial, and default environments.  Solutions that you export from an unmanaged developer environment before it's deleted.Action required
 
 For admins:
 
- Identify unmanaged developer environments. In the  Power Platform admin center , go to  Manage  &gt;  Environments  and filter the list where  Type  is  Developer  and  Managed  is  No . Use the  Last activity  column to find environments that are still in use. For each environment that you still need, choose one of these options before December 15, 2026:
+ Identify unmanaged developer environments. In the  Power Platform admin center , go to  Manage  &gt;  Environments  and filter the list where  Type  is  Developer  and  Managed  is  No . Use the  Last activity  column to find environments that are still in use. For each environment that you still need, choose one of these options. Act before December 15, 2026. Convert the environment or move its solutions before it's deleted. If it's already deleted, recover it within 28 days of deletion and then enable Managed Environments to keep it:
    If users have the appropriate licensing,    enable Managed Environments    on the developer environment to convert it to a managed developer environment. Managed Environments use rights aren't included in the Power Apps Developer Plan. Users need a premium license to run apps and flows in a managed developer environment. Learn more in    Managed Environments licensing   .   Move the solutions to a sandbox or other supported environment. Learn more in    Solutions overview   . To give makers a personal space to build and test, turn on  environment routing . Environment routing creates managed developer environments for makers. Each user can create only one managed developer environment. Review your  Developer environment assignments  tenant setting. Learn more in  Control environment creation .For makers and developers:
 
-  Export the solutions in your developer environment so you have a copy of your work. Learn more in   Export solutions  .  Ask your admin to convert your developer environment to a managed environment or to provide another environment for development and testing.  To try premium capabilities, use a   standard trial environment  . Standard trial environments remain available.Frequently asked questions
+  Export the solutions in your developer environment so you have a copy of your work. Learn more in   Export solutions  .  Ask your admin to convert your developer environment to a managed environment or to provide another environment for development and testing. Do this before your environment is deleted. Deletion starts January 15, 2027.  If your environment was already deleted, ask a tenant admin to recover it within 28 days of its deletion and then convert it.  To try premium capabilities, use a   standard trial environment  . Standard trial environments remain available.Frequently asked questions
 
 What's the recommended migration path for unmanaged developer environments?
 
-If the users who build and run apps, flows, and agents in the environment have the appropriate licensing, convert the environment to a managed environment by enabling Managed Environments on it before December 15, 2026. The environment keeps its apps, flows, agents, and data, and remains a developer environment.
+If the users who build and run apps, flows, and agents in the environment have the appropriate licensing, convert the environment to a managed environment by enabling Managed Environments on it. Convert it before December 15, 2026. You can also convert a suspended environment, because suspension doesn't affect the environment. The environment keeps its apps, flows, agents, and data, and remains a developer environment.
+
+My environment shows as suspended. Can my users still use it?
+
+Yes. Suspension is a warning state only. Apps, flows, agents, Power Pages developer sites, and data remain available until the environment is deleted. Convert the environment to a managed environment or move its solutions before it's deleted.
+
+My environment was deleted. Can I get it back?
+
+Yes, for 28 days after it's deleted. A tenant admin can recover the environment in the Power Platform admin center and then enable Managed Environments on it. If it isn't recovered within 28 days of its deletion, it's permanently deleted and can't be recovered.
+
+Why wasn't my environment suspended or deleted on the published date?
+
+The published dates are when each phase starts. Each phase follows a regional rollout schedule and rolls out over a few weeks, so not all regions see the changes on the same date.
 
 What licensing do I need to convert a developer environment to a managed environment?
 
@@ -284,11 +362,11 @@ Starting November 15, 2026, signing up for the Power Apps Developer Plan no long
 
 What happens to Power Pages sites in an unmanaged developer environment?
 
-Sites in an unmanaged developer environment are suspended and deleted along with the environment. To keep a site, convert the environment to a managed environment before December 15, 2026.
+Power Pages developer sites keep working while their environment is marked as suspended. They become unavailable when the environment is deleted, and can't be recovered after the environment is permanently deleted. To keep a site, convert the environment to a managed environment before it's deleted.
 
 What happens if I don't take any action?
 
-Your unmanaged developer environment is suspended starting December 15, 2026 and deleted starting January 15, 2027. Export your solutions before December 15, 2026 if you want to keep a copy of your work.
+Your unmanaged developer environment is suspended starting December 15, 2026 and deleted starting January 15, 2027. It keeps working while it's suspended. After it's deleted, a tenant admin has 28 days to recover it before it's permanently deleted. Export your solutions before the environment is deleted if you want to keep a copy of your work.
 
 Learn more
 
