@@ -8,6 +8,10 @@ Important
 
 "Deprecated" means we intend to remove the feature or capability in a major future release. The feature or capability will continue to work and will be fully supported until it's officially removed. This deprecation notification might span a few years. After removal, the feature or capability won't work. We're notifying you now so that you have sufficient time to plan and update your code before the feature or capability is removed.
 
+Microsoft Teams meeting integration is deprecated
+
+Microsoft Teams meeting integration in Dynamics 365 Customer Service is deprecated. Support ends on January 8, 2027, after which the feature will be removed. After removal, service representatives won't be able to add the Dynamics 365 app to Teams meetings or view and update Dynamics 365 records, notes, tasks, or activities from a Teams meeting.
+
 Forecasting in Customer Service to be deprecated
 
 Effective October 30, 2026, forecasting for case and conversation volumes and for customer service representatives for conversations will be deprecated in Dynamics 365 Customer Service. Support ends on October 30, 2026, after which the feature will be removed.
